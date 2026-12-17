@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using BiomeExpansion.Content.Biomes;
 
 namespace BiomeExpansion.Helpers;
 
@@ -68,6 +69,17 @@ public static class BiomeHelper
     {
         Tile tile = Main.tile[x, y];
         return tile.HasTile && biomeTiles.Contains(tile.TileType);
+    }
+
+    /// <summary>
+    /// Whether the crimson variant of the infection affects the <paramref name="player"/>.
+    /// Outside both infected biomes it is the variant that generates in this world, which is the opposite of the world's evil.
+    /// </summary>
+    public static bool IsCrimsonInfection(Player player)
+    {
+        if (player.InModBiome<CrimsonInfectedMushroomSurfaceBiome>()) return true;
+        if (player.InModBiome<CorruptionInfectedMushroomSurfaceBiome>()) return false;
+        return !WorldGen.crimson;
     }
 
     public static bool IsSpawnNear(int x, int minimumDistance)

@@ -1,3 +1,47 @@
+Bestiary: {
+	CorruptionInfectedAnglerFish: Its lure glows through murky, spore-filled water. Whatever comes to look becomes a meal.
+	CorruptionInfectedBeetle: Once harmless, this beetle was hollowed out by fungus. Now the fungus does the walking.
+	CorruptionInfectedButterfly: Its wings shed violet spores with every beat. Flowers it visits rarely bloom again.
+	CorruptionInfectedCaterpillar: It chews through infected caps all day and has yet to turn into anything else.
+	CorruptionInfectedCrab: It scuttles along infected shores, its shell overgrown with violet mushrooms.
+	CorruptionInfectedDigger: A great worm that tunnels beneath the mushrooms and carries spores deep underground.
+	CorruptionInfectedDragonfly: It hunts other insects over tainted water, spreading spores as it goes.
+	CorruptionInfectedEye: A wandering eye clouded by spores. It still sees well enough to hunt.
+	CorruptionInfectedFairy: A fairy that stayed too long among the mushrooms. Its glow has dimmed to purple.
+	CorruptionInfectedFly: Drawn to rot, it found a whole biome made of it.
+	CorruptionInfectedGrasshopper: The fungus on its back adds weight, yet it jumps as high as ever.
+	CorruptionInfectedLadybug: The spots on its shell are fungal growths. Any luck it brings is doubtful.
+	CorruptionInfectedRat: It nests beneath mushroom roots and eats whatever falls there, spores included.
+	CorruptionInfectedSlime: A slime that absorbed too many spores. Its gel has turned thick and purple.
+	CorruptionInfectedSmallDigger: A young digger. It has less bite than an adult but is just as infectious.
+	CorruptionInfectedSmallFly: Too small to carry much fungus, but there are always more of them.
+	CorruptionInfectedSnail: Mushrooms sprout from its shell. It is in no hurry to remove them.
+	CorruptionInfectedStagBeetle: It wrestles rivals for the best caps, its horns crusted with violet mold.
+	CrimsonInfectedAnglerFish: The red light of its lure is often the last thing its prey sees.
+	CrimsonInfectedBeetle: Fleshy growths have burst through its shell and driven it to charge at anything that moves.
+	CrimsonInfectedButterfly: Its wings are veined like living flesh. It no longer feeds on nectar.
+	CrimsonInfectedCaterpillar: Swollen on red fungus, it leaves a damp trail wherever it crawls.
+	CrimsonInfectedCrab: It scuttles along infected shores, its claws stained a deep red.
+	CrimsonInfectedDigger: A great worm that bores through infected ground, leaving raw red tunnels behind.
+	CrimsonInfectedDragonfly: Its red body is easy to spot above the water, which does not seem to worry it.
+	CrimsonInfectedEye: A bloodshot eye held together by fungus. It never blinks.
+	CrimsonInfectedFairy: A fairy that stayed too long among the mushrooms. Its glow pulses like a heartbeat.
+	CrimsonInfectedFly: It drinks from the red caps and buzzes a little louder each day.
+	CrimsonInfectedGrasshopper: Its legs are stained red up to the joints. It still makes fine bait.
+	CrimsonInfectedLadybug: It was already red, so few notice that it is infected at all.
+	CrimsonInfectedRat: It gnaws on fleshy fungus and has grown bold from the diet.
+	CrimsonInfectedSlime: A slime that absorbed too many spores. Its gel has turned thick and red.
+	CrimsonInfectedSmallDigger: A young digger, not yet grown, but already hungry.
+	CrimsonInfectedSmallFly: They gather in clouds around the fungus, barely larger than its spores.
+	CrimsonInfectedSnail: Its shell has softened into something closer to skin.
+	CrimsonInfectedStagBeetle: It wrestles rivals for the best caps, its horns slick and red.
+	FearClot: Fear given shape by the infection. Its touch draws other creatures to its victim.
+	InfectedAnglerFishSkeleton: The infection ate everything but the bones, and the bones kept swimming.
+	SmallTerrorGhost: A lesser spirit that has not yet grown hands. It drifts after the living all the same.
+	TerrorGhost: A spirit bound to the mushrooms. Its hands seize their prey and hold it still while the ghost closes in.
+	WeakFearClot: A clot that has not fed on enough fear. It is fragile, but its touch still draws other creatures.
+}
+
 Biomes: {
 	CorruptionInfectedMushroomSurfaceBiome: {
 		DisplayName: Corruption Infected Mushroom Surface Biome
@@ -660,10 +704,10 @@ Items: {
 }
 
 NPCs: {
-	CorruptionInfectedDiggerHead.DisplayName: Corruption Infected Digger Head
+	CorruptionInfectedDiggerHead.DisplayName: Corruption Infected Digger
 	CorruptionInfectedEye.DisplayName: Corruption Infected Eye
 	CorruptionInfectedSlime.DisplayName: Corruption Infected Slime
-	CrimsonInfectedDiggerHead.DisplayName: Crimson Infected Digger Head
+	CrimsonInfectedDiggerHead.DisplayName: Crimson Infected Digger
 	CrimsonInfectedEye.DisplayName: Crimson Infected Eye
 	CrimsonInfectedSlime.DisplayName: Crimson Infected Slime
 	FearClot.DisplayName: Fear Clot
@@ -693,19 +737,19 @@ NPCs: {
 	CorruptionInfectedAnglerFish.DisplayName: Corruption Infected Angler Fish
 	CorruptionInfectedBeetle.DisplayName: Corruption Infected Beetle
 	CorruptionInfectedCrab.DisplayName: Corruption Infected Crab
-	CorruptionInfectedDiggerBody.DisplayName: Corruption Infected Digger Body
-	CorruptionInfectedDiggerTail.DisplayName: Corruption Infected Digger Tail
-	CorruptionInfectedSmallDiggerBody.DisplayName: Corruption Infected Small Digger Body
-	CorruptionInfectedSmallDiggerHead.DisplayName: Corruption Infected Small Digger Head
-	CorruptionInfectedSmallDiggerTail.DisplayName: Corruption Infected Small Digger Tail
+	CorruptionInfectedDiggerBody.DisplayName: Corruption Infected Digger
+	CorruptionInfectedDiggerTail.DisplayName: Corruption Infected Digger
+	CorruptionInfectedSmallDiggerBody.DisplayName: Corruption Infected Small Digger
+	CorruptionInfectedSmallDiggerHead.DisplayName: Corruption Infected Small Digger
+	CorruptionInfectedSmallDiggerTail.DisplayName: Corruption Infected Small Digger
 	CrimsonInfectedAnglerFish.DisplayName: Crimson Infected Angler Fish
 	CrimsonInfectedBeetle.DisplayName: Crimson Infected Beetle
 	CrimsonInfectedCrab.DisplayName: Crimson Infected Crab
-	CrimsonInfectedDiggerBody.DisplayName: Crimson Infected Digger Body
-	CrimsonInfectedDiggerTail.DisplayName: Crimson Infected Digger Tail
-	CrimsonInfectedSmallDiggerBody.DisplayName: Crimson Infected Small Digger Body
-	CrimsonInfectedSmallDiggerHead.DisplayName: Crimson Infected Small Digger Head
-	CrimsonInfectedSmallDiggerTail.DisplayName: Crimson Infected Small Digger Tail
+	CrimsonInfectedDiggerBody.DisplayName: Crimson Infected Digger
+	CrimsonInfectedDiggerTail.DisplayName: Crimson Infected Digger
+	CrimsonInfectedSmallDiggerBody.DisplayName: Crimson Infected Small Digger
+	CrimsonInfectedSmallDiggerHead.DisplayName: Crimson Infected Small Digger
+	CrimsonInfectedSmallDiggerTail.DisplayName: Crimson Infected Small Digger
 	InfectedAnglerFishSkeleton.DisplayName: Infected Angler Fish Skeleton
 	SmallTerrorGhost.DisplayName: Small Terror Ghost
 	TerrorGhostHand.DisplayName: Terror Ghost Hand

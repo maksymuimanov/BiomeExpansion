@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using BiomeExpansion.Content.Biomes;
-using BiomeExpansion.Content.Buffs;
 using BiomeExpansion.Content.Items.Placeable.Banners;
 using Terraria.GameContent;
 
@@ -116,31 +115,7 @@ public class TerrorGhost : ModNPC
 
     public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
     {
-        if (hurtInfo.Damage > 0)
-        {
-            if (Main.hardMode)
-            {
-                if (WorldGen.crimson)
-                {
-                    target.AddBuff(ModContent.BuffType<CrimsonSpawnrateDebuffTier2>(), 2400, true);
-                }
-                else
-                {
-                    target.AddBuff(ModContent.BuffType<CorruptionSpawnrateDebuffTier2>(), 2400, true);
-                }
-            }
-            else
-            {
-                if (WorldGen.crimson)
-                {
-                    target.AddBuff(ModContent.BuffType<CrimsonSpawnrateDebuffTier1>(), 1800, true);
-                }
-                else
-                {
-                    target.AddBuff(ModContent.BuffType<CorruptionSpawnrateDebuffTier1>(), 1800, true);
-                }
-            }
-        }
+        if (hurtInfo.Damage > 0) NPCHelper.AddSpawnrateDebuff(target);
     }
 
     public override void HitEffect(NPC.HitInfo hit)
@@ -156,8 +131,12 @@ public class TerrorGhostHand : ModNPC
     private const float _baseAcceleration = 0.05f;
     private const float _curveAmplitude = 0.165f;
     private const float _curveFrequency = 0.085f;
-    private int _damage;
     private bool _isPressed;
+
+    public override void SetStaticDefaults()
+    {
+        NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, new NPCID.Sets.NPCBestiaryDrawModifiers { Hide = true });
+    }
 
     public override void SetDefaults()
     {
@@ -172,7 +151,6 @@ public class TerrorGhostHand : ModNPC
         NPC.HitSound = SoundID.NPCHit36;
         NPCHelper.AdjustExpertMode(NPC);
         NPCHelper.AdjustMasterMode(NPC);
-        _damage = NPC.damage;
     }
 
     public override void DrawBehind(int index)
@@ -245,7 +223,7 @@ public class TerrorGhostHand : ModNPC
     private void PressPlayer(Player player)
     {
         _isPressed = true;
-        NPC.damage = _damage;
+        NPC.damage = NPC.defDamage;
         NPC.scale = 1.25f;
         NPC otherHand = Main.npc[(int)NPC.ai[2]];
         if (otherHand.active && otherHand.type == Type) otherHand.Center = NPC.Center;
@@ -264,31 +242,7 @@ public class TerrorGhostHand : ModNPC
 
     public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
     {
-        if (hurtInfo.Damage > 0)
-        {
-            if (Main.hardMode)
-            {
-                if (WorldGen.crimson)
-                {
-                    target.AddBuff(ModContent.BuffType<CrimsonSpawnrateDebuffTier2>(), 2400, true);
-                }
-                else
-                {
-                    target.AddBuff(ModContent.BuffType<CorruptionSpawnrateDebuffTier2>(), 2400, true);
-                }
-            }
-            else
-            {
-                if (WorldGen.crimson)
-                {
-                    target.AddBuff(ModContent.BuffType<CrimsonSpawnrateDebuffTier1>(), 1800, true);
-                }
-                else
-                {
-                    target.AddBuff(ModContent.BuffType<CorruptionSpawnrateDebuffTier1>(), 1800, true);
-                }
-            }
-        }
+        if (hurtInfo.Damage > 0) NPCHelper.AddSpawnrateDebuff(target);
     }
 
     public override void HitEffect(NPC.HitInfo hit)

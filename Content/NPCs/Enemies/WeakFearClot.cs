@@ -1,5 +1,4 @@
 using BiomeExpansion.Content.Biomes;
-using BiomeExpansion.Content.Buffs;
 using BiomeExpansion.Content.Items.Placeable.Banners;
 
 namespace BiomeExpansion.Content.NPCs.Enemies;
@@ -59,31 +58,7 @@ public class WeakFearClot : ModNPC
 
     public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
     {
-        if (hurtInfo.Damage > 0)
-        {
-            if (Main.hardMode)
-            {
-                if (WorldGen.crimson)
-                {
-                    target.AddBuff(ModContent.BuffType<CrimsonSpawnrateDebuffTier2>(), 2400, true);
-                }
-                else
-                {
-                    target.AddBuff(ModContent.BuffType<CorruptionSpawnrateDebuffTier2>(), 2400, true);
-                }
-            }
-            else
-            {
-                if (WorldGen.crimson)
-                {
-                    target.AddBuff(ModContent.BuffType<CrimsonSpawnrateDebuffTier1>(), 1800, true);
-                }
-                else
-                {
-                    target.AddBuff(ModContent.BuffType<CorruptionSpawnrateDebuffTier1>(), 1800, true);
-                }
-            }
-        }
+        if (hurtInfo.Damage > 0) NPCHelper.AddSpawnrateDebuff(target);
     }
 
     public override void HitEffect(NPC.HitInfo hit)

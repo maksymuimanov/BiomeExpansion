@@ -6,5 +6,5 @@ public class SmallTerrorGhostBanner : AbstractBannerItem
 {
     public override string Texture => TextureHelper.DynamicItemsTextures["TerrorGhostBanner"];
 
-    public override int BannerTileStyle => 3;
+    public override int BannerTileStyle => 9;
 }

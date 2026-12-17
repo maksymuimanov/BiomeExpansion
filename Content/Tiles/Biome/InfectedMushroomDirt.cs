@@ -30,6 +30,6 @@ public class InfectedMushroomDirt : ModTile
 
     public override void ChangeWaterfallStyle(ref int style)
     {
-        style = WorldGen.crimson ? ModContent.GetInstance<CrimsonInfectedMushroomWaterfallStyle>().Slot : ModContent.GetInstance<CorruptionInfectedMushroomWaterfallStyle>().Slot;
+        style = BiomeHelper.IsCrimsonInfection(Main.LocalPlayer) ? ModContent.GetInstance<CrimsonInfectedMushroomWaterfallStyle>().Slot : ModContent.GetInstance<CorruptionInfectedMushroomWaterfallStyle>().Slot;
     }
 }

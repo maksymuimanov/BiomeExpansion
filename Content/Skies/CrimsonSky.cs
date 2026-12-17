@@ -39,10 +39,12 @@ public class CrimsonSky : CustomSky
 
     public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
     {
-        if (_intensity > 0f && minDepth == float.MinValue && maxDepth == float.MaxValue)
+        // The sky is drawn in depth slices from far to near; only the farthest one goes behind the background.
+        if (_intensity > 0f && maxDepth == float.MaxValue)
         {
-            Color skyColor = new Color(180, 20, 20);  // Corruption-like purple
-            spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(0, 0, Main.screenWidth, Main.screenHeight), skyColor * _intensity);
+            Color skyColor = new Color(180, 20, 20);  // Crimson-like red
+            // Half transparent to keep the sun, moon and stars visible, and darkened at night with the vanilla sky.
+            spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(0, 0, Main.screenWidth, Main.screenHeight), skyColor.MultiplyRGB(Main.ColorOfTheSkies) * (_intensity * 0.5f));
         }
     }
 

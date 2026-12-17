@@ -6,5 +6,5 @@ public class WeakFearClotBanner : AbstractBannerItem
 {
     public override string Texture => TextureHelper.DynamicItemsTextures["FearClotBanner"];
 
-    public override int BannerTileStyle => 0;
+    public override int BannerTileStyle => 8;
 }

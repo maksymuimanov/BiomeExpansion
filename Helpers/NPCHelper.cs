@@ -1,3 +1,7 @@
+using System;
+using BiomeExpansion.Content.Buffs;
+using Terraria.DataStructures;
+
 namespace BiomeExpansion.Helpers;
 
 public static class NPCHelper
@@ -14,9 +18,7 @@ public static class NPCHelper
     {
         // Master Mode also counts as Expert Mode; AdjustMasterMode handles it on its own.
         if (!Main.expertMode || Main.masterMode) return;
-        npc.lifeMax = (int)(npc.lifeMax * 1.75f);
-        npc.damage = (int)(npc.damage * 1.75f);
-        if (isKnockbackIncreased) npc.knockBackResist = MathHelper.Max(0f, npc.knockBackResist - 0.1f);
+        AdjustStats(npc, 1.75f, isKnockbackIncreased ? 0.1f : 0f);
     }
 
     /// <summary>
@@ -30,9 +32,34 @@ public static class NPCHelper
     public static void AdjustMasterMode(NPC npc, bool isKnockbackIncreased = true)
     {
         if (!Main.masterMode) return;
-        npc.lifeMax = (int)(npc.lifeMax * 2.5f);
-        npc.damage = (int)(npc.damage * 2.5f);
-        if (isKnockbackIncreased) npc.knockBackResist = MathHelper.Max(0f, npc.knockBackResist - 0.2f);
+        AdjustStats(npc, 2.5f, isKnockbackIncreased ? 0.2f : 0f);
+    }
+
+    /// <summary>
+    /// Vanilla applies its own difficulty multipliers right after SetDefaults, so they are divided out here:
+    /// the given values are the final ones rather than being stacked on top of vanilla's.
+    /// </summary>
+    private static void AdjustStats(NPC npc, float statMultiplier, float knockbackReduction)
+    {
+        // Journey Mode scales enemies with its difficulty slider instead.
+        GameModeData gameMode = Main.GameModeInfo;
+        if (gameMode.IsJourneyMode) return;
+        npc.lifeMax = (int)Math.Round(npc.lifeMax * statMultiplier / gameMode.EnemyMaxLifeMultiplier);
+        npc.damage = (int)Math.Round(npc.damage * statMultiplier / gameMode.EnemyDamageMultiplier);
+        if (knockbackReduction > 0f)
+            npc.knockBackResist = MathHelper.Max(0f, npc.knockBackResist - knockbackReduction) / gameMode.KnockbackToEnemiesMultiplier;
+    }
+
+    /// <summary>
+    /// Gives the <paramref name="target"/> the spawn rate debuff matching the infection they are in. It is stronger in Hardmode.
+    /// </summary>
+    public static void AddSpawnrateDebuff(Player target)
+    {
+        bool isCrimson = BiomeHelper.IsCrimsonInfection(target);
+        if (Main.hardMode)
+            target.AddBuff(isCrimson ? ModContent.BuffType<CrimsonSpawnrateDebuffTier2>() : ModContent.BuffType<CorruptionSpawnrateDebuffTier2>(), 2400);
+        else
+            target.AddBuff(isCrimson ? ModContent.BuffType<CrimsonSpawnrateDebuffTier1>() : ModContent.BuffType<CorruptionSpawnrateDebuffTier1>(), 1800);
     }
     
     /// <summary>

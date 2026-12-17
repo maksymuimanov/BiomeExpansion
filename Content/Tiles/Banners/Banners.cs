@@ -53,11 +53,20 @@ public class Banners : ModTile
         5 => ModContent.NPCType<CrimsonInfectedEye>(),
         6 => ModContent.NPCType<CorruptionInfectedDiggerHead>(),
         7 => ModContent.NPCType<CrimsonInfectedDiggerHead>(),
+        8 => ModContent.NPCType<WeakFearClot>(),
+        9 => ModContent.NPCType<SmallTerrorGhost>(),
+        10 => ModContent.NPCType<CorruptionInfectedSmallDiggerHead>(),
+        11 => ModContent.NPCType<CrimsonInfectedSmallDiggerHead>(),
+        12 => ModContent.NPCType<CorruptionInfectedAnglerFish>(),
+        13 => ModContent.NPCType<CrimsonInfectedAnglerFish>(),
+        14 => ModContent.NPCType<InfectedAnglerFishSkeleton>(),
+        15 => ModContent.NPCType<CorruptionInfectedBeetle>(),
+        16 => ModContent.NPCType<CrimsonInfectedBeetle>(),
         _ => -1
     };
 
     /// <summary>
-    /// Gets the weaker enemy whose banner item places the same banner style, or -1 if there is none.
+    /// Gets the weaker variant of the enemy that its banner also works against, or -1 if there is none.
     /// </summary>
     public static int GetBannerVariantNPC(int style) => style switch
     {
