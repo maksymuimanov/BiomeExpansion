@@ -55,7 +55,7 @@ public static class TileInteractionHelper
         if (player.cursorItemIconText == "")
         {
             player.cursorItemIconEnabled = false;
-            player.cursorItemIconID = 0;
+            player.cursorItemIconID = ItemID.None;
         }
     }
 
@@ -108,7 +108,7 @@ public static class TileInteractionHelper
         if (player.cursorItemIconText == "")
         {
             player.cursorItemIconEnabled = false;
-            player.cursorItemIconID = 0;
+            player.cursorItemIconID = ItemID.None;
         }
     }
 
@@ -378,12 +378,13 @@ public static class TileInteractionHelper
             }
             else
             {
+                bool wasChestClosed = player.chest < 0;
                 player.chest = chest;
                 Main.playerInventory = true;
                 Main.recBigList = false;
                 player.chestX = left;
                 player.chestY = top;
-                SoundEngine.PlaySound(player.chest < 0 ? SoundID.MenuOpen : SoundID.MenuTick);
+                SoundEngine.PlaySound(wasChestClosed ? SoundID.MenuOpen : SoundID.MenuTick);
             }
             Recipe.FindRecipes();
         }

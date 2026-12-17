@@ -25,7 +25,7 @@ public static class PlantHelper
         if (!soilTiles.Contains(Main.tile[x, y].TileType) || Main.tile[x, y].BottomSlope || !WorldGen.genRand.NextBool(rarity)) return false;
         for (int i = 1; i <= height; i++)
         {
-            for (int j = -width/2; j < width/2; j++)
+            for (int j = -(width / 2); j < width - width / 2; j++)
             {
                 if (Main.tile[x + j, y - i].HasTile) return false;
             }

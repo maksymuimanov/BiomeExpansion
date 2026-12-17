@@ -35,7 +35,7 @@ public class GiantCrimsonInfectedMushroom : ModTree
         return ModContent.TileType<CrimsonInfectedSmallMushroom>();
     } 
     
-    public override void SetTreeFoliageSettings(Tile tile, ref int xoffset, ref int treeFrame, ref int floorY, ref int topTextureFrameWidth, ref int topTextureFrameHeight)
+    public override void SetTreeFoliageSettings(int i, int j, Tile tile, int xoffset, ref int treeFrame, int floorY, ref int topTextureFrameWidth, ref int topTextureFrameHeight)
     {
         topTextureFrameWidth = 112;
         topTextureFrameHeight = 94;

@@ -16,12 +16,12 @@ public class BunchPlacer : ISurfaceDecorationPlacer
                 if (!Main.tile[x + j / 2, y + i / 2].HasTile)
                 {
                     WorldGen.PlaceTile(x + j / 2, y + i / 2, tile);
-                    FrameHelper.SetRandomHorizontalFrame(x + j / 2, y + i / 2, 1, frameCount);
+                    if (frameCount != 0) FrameHelper.SetRandomHorizontalFrame(x + j / 2, y + i / 2, 1, frameCount);
                 }
                 else if (!Main.tile[x - j / 2, y - i / 2].HasTile)
                 {
                     WorldGen.PlaceTile(x - j / 2, y - i / 2, tile);
-                    FrameHelper.SetRandomHorizontalFrame(x - j / 2, y - i / 2, 1, frameCount);
+                    if (frameCount != 0) FrameHelper.SetRandomHorizontalFrame(x - j / 2, y - i / 2, 1, frameCount);
                 }
             }
         }

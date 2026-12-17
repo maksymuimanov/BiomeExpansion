@@ -13,32 +13,32 @@ Biomes: {
 Buffs: {
 	CorruptionSpawnrateDebuffTier1: {
 		DisplayName: Corruption Spawnrate Debuff Tier1
-		Description: Mods.BiomeExpansion.Buffs.CorruptionSpawnrateDebuffTier1.Description
+		Description: Enemies spawn slightly more often
 	}
 
 	CorruptionSpawnrateDebuffTier2: {
 		DisplayName: Corruption Spawnrate Debuff Tier2
-		Description: Mods.BiomeExpansion.Buffs.CorruptionSpawnrateDebuffTier2.Description
+		Description: Enemies spawn more often
 	}
 
 	CorruptionSporeInfectionDebuff: {
 		DisplayName: Corruption Spore Infection Debuff
-		Description: Mods.BiomeExpansion.Buffs.CorruptionSporeInfectionDebuff.Description
+		Description: Spores are slowly draining your life
 	}
 
 	CrimsonSpawnrateDebuffTier1: {
 		DisplayName: Crimson Spawnrate Debuff Tier1
-		Description: Mods.BiomeExpansion.Buffs.CrimsonSpawnrateDebuffTier1.Description
+		Description: Enemies spawn slightly more often
 	}
 
 	CrimsonSpawnrateDebuffTier2: {
 		DisplayName: Crimson Spawnrate Debuff Tier2
-		Description: Mods.BiomeExpansion.Buffs.CrimsonSpawnrateDebuffTier2.Description
+		Description: Enemies spawn more often
 	}
 
 	CrimsonSporeInfectionDebuff: {
 		DisplayName: Crimson Spore Infection Debuff
-		Description: Mods.BiomeExpansion.Buffs.CrimsonSporeInfectionDebuff.Description
+		Description: Spores are slowly draining your life
 	}
 
 	TestMinionBuff: {
@@ -134,8 +134,8 @@ Items: {
 	}
 
 	Placeables: {
-		FormattedBannerName: Mods.BiomeExpansion.Items.Placeables.FormattedBannerName
-		FormattedBannerTooltip: Mods.BiomeExpansion.Items.Placeables.FormattedBannerTooltip
+		FormattedBannerName: "{0} Banner"
+		FormattedBannerTooltip: "Nearby players get a bonus against: {0}"
 	}
 
 	InfectedMushroomDirt: {

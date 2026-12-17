@@ -29,10 +29,14 @@ public class CrimsonInfectedMushroomSeeds : ModItem
     
     public override bool? UseItem(Player player)
     {
+        if (player.whoAmI != Main.myPlayer) return null;
         Tile tile = Framing.GetTileSafely(Player.tileTargetX, Player.tileTargetY);
         if (tile.HasTile && tile.TileType == ModContent.TileType<InfectedMushroomDirt>() && player.IsInTileInteractionRange(Player.tileTargetX, Player.tileTargetY, TileReachCheckSettings.Simple))
         {
             Main.tile[Player.tileTargetX, Player.tileTargetY].TileType = (ushort)ModContent.TileType<CrimsonInfectedMushroomGrass>();
+            WorldGen.SquareTileFrame(Player.tileTargetX, Player.tileTargetY);
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+                NetMessage.SendTileSquare(-1, Player.tileTargetX, Player.tileTargetY);
             SoundEngine.PlaySound(SoundID.Dig, player.Center);
             return true;
         }

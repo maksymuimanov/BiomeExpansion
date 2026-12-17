@@ -4,7 +4,7 @@ namespace BiomeExpansion.Content.Buffs
 {
     public class CrimsonSpawnrateDebuffTier2 : ModBuff
     {
-        public override string Texture => TextureHelper.DynamicBuffsTextures["CrimsonSpawnrateDebuffTier1"];
+        public override string Texture => TextureHelper.DynamicBuffsTextures["CrimsonSpawnrateDebuffTier2"];
 
         public override void SetStaticDefaults()
         {

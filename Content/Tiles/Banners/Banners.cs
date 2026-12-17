@@ -37,41 +37,34 @@ public class Banners : ModTile
         if (npc != -1)
         {
             Main.SceneMetrics.NPCBannerBuff[npc] = true;
+            int variantNPC = GetBannerVariantNPC(style);
+            if (variantNPC != -1) Main.SceneMetrics.NPCBannerBuff[variantNPC] = true;
             Main.SceneMetrics.hasBanner = true;
         }
     }
 
-    public static int GetBannerNPC(int style)
+    public static int GetBannerNPC(int style) => style switch
     {
-        int npc = -1;
-        switch (style)
-        {
-            case 0:
-                npc = ModContent.NPCType<FearClot>();
-                break;
-            case 1:
-                npc = ModContent.NPCType<CorruptionInfectedSlime>();
-                break;
-            case 2:
-                npc = ModContent.NPCType<CrimsonInfectedSlime>();
-                break;
-            case 3:
-                npc = ModContent.NPCType<TerrorGhost>();
-                break;
-            case 4:
-                npc = ModContent.NPCType<CorruptionInfectedEye>();
-                break;
-            case 5:
-                npc = ModContent.NPCType<CrimsonInfectedEye>();
-                break;
-            case 6:
-                npc = ModContent.NPCType<CorruptionInfectedDiggerHead>();
-                break;
-            case 7:
-                npc = ModContent.NPCType<CrimsonInfectedDiggerHead>();
-                break;
-        }
+        0 => ModContent.NPCType<FearClot>(),
+        1 => ModContent.NPCType<CorruptionInfectedSlime>(),
+        2 => ModContent.NPCType<CrimsonInfectedSlime>(),
+        3 => ModContent.NPCType<TerrorGhost>(),
+        4 => ModContent.NPCType<CorruptionInfectedEye>(),
+        5 => ModContent.NPCType<CrimsonInfectedEye>(),
+        6 => ModContent.NPCType<CorruptionInfectedDiggerHead>(),
+        7 => ModContent.NPCType<CrimsonInfectedDiggerHead>(),
+        _ => -1
+    };
 
-        return npc;
-    }
+    /// <summary>
+    /// Gets the weaker enemy whose banner item places the same banner style, or -1 if there is none.
+    /// </summary>
+    public static int GetBannerVariantNPC(int style) => style switch
+    {
+        0 => ModContent.NPCType<WeakFearClot>(),
+        3 => ModContent.NPCType<SmallTerrorGhost>(),
+        6 => ModContent.NPCType<CorruptionInfectedSmallDiggerHead>(),
+        7 => ModContent.NPCType<CrimsonInfectedSmallDiggerHead>(),
+        _ => -1
+    };
 }

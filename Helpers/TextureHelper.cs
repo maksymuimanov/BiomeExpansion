@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
-using ReLogic.Content;
+using System.Linq;
 
 namespace BiomeExpansion.Helpers;
 
@@ -34,106 +35,41 @@ public static class TextureHelper
     public const string GoresAssetsLocation = $"{AssetsLocation}/Gores";
     public const string BackgroundsAssetsLocation = $"{AssetsLocation}/Backgrounds";
     public const string BestiaryAssetsLocation = $"{AssetsLocation}/Bestiary";
-    public static readonly string ModSourcesDirectory = ModLoader.ModPath.Replace("Mods", "ModSources");
-    
-    public static void LoadDynamicTextures()
+
+    /// <summary>
+    /// Indexes the textures packaged with the mod by file name, so content can find them regardless of subfolder.
+    /// Reads the packaged file list, so it also works for players who do not have the mod's source code.
+    /// </summary>
+    public static void LoadDynamicTextures(Mod mod)
     {
-        LoadDynamicTextures(ItemsAssetsLocation, DynamicItemsTextures);
-        LoadDynamicTextures(TilesAssetsLocation, DynamicTilesTextures);
-        LoadDynamicTextures(BuffsAssetsLocation, DynamicBuffsTextures);
-        // LoadDynamicTextures(MinionsAssetsLocation, DynamicMinionsTextures);
-        LoadDynamicTextures(ProjectilesAssetsLocation, DynamicProjectilesTextures);
-        LoadDynamicTextures(RainsAssetsLocation, DynamicRainsTextures);
-        LoadDynamicTextures(TreesAssetsLocation, DynamicTreesTextures);
-        LoadDynamicTextures(WallsAssetsLocation, DynamicWallsTextures);
-        LoadDynamicTextures(WatersAssetsLocation, DynamicWatersTextures);
-        // LoadDynamicTextures(SkiesAssetsLocation, DynamicSkiesTextures);
-        LoadDynamicTextures(NPCsAssetsLocation, DynamicNPCsTextures);
-        LoadDynamicTextures(BackgroundsAssetsLocation, DynamicBackgroundsTextures);
-        LoadDynamicTextures(BestiaryAssetsLocation, DynamicBestiaryTextures);
+        // Sorted so that the winner between equally named textures does not depend on the packaging order.
+        string[] texturePaths = mod.GetFileNames()
+            .Where(path => Path.GetExtension(path) is ".rawimg" or ".png")
+            .Select(path => $"{mod.Name}/{Path.ChangeExtension(path, null)}")
+            .Order(StringComparer.Ordinal)
+            .ToArray();
+        LoadDynamicTextures(texturePaths, ItemsAssetsLocation, DynamicItemsTextures);
+        LoadDynamicTextures(texturePaths, TilesAssetsLocation, DynamicTilesTextures);
+        LoadDynamicTextures(texturePaths, BuffsAssetsLocation, DynamicBuffsTextures);
+        LoadDynamicTextures(texturePaths, MinionsAssetsLocation, DynamicMinionsTextures);
+        LoadDynamicTextures(texturePaths, ProjectilesAssetsLocation, DynamicProjectilesTextures);
+        LoadDynamicTextures(texturePaths, RainsAssetsLocation, DynamicRainsTextures);
+        LoadDynamicTextures(texturePaths, TreesAssetsLocation, DynamicTreesTextures);
+        LoadDynamicTextures(texturePaths, WallsAssetsLocation, DynamicWallsTextures);
+        LoadDynamicTextures(texturePaths, WatersAssetsLocation, DynamicWatersTextures);
+        LoadDynamicTextures(texturePaths, SkiesAssetsLocation, DynamicSkiesTextures);
+        LoadDynamicTextures(texturePaths, NPCsAssetsLocation, DynamicNPCsTextures);
+        LoadDynamicTextures(texturePaths, BackgroundsAssetsLocation, DynamicBackgroundsTextures);
+        LoadDynamicTextures(texturePaths, BestiaryAssetsLocation, DynamicBestiaryTextures);
     }
 
-    public static void LoadDynamicTextures(string location, Dictionary<string, string> cache)
+    private static void LoadDynamicTextures(string[] texturePaths, string location, Dictionary<string, string> cache)
     {
-        foreach (string fileLocation in Directory.GetFiles($"{ModSourcesDirectory}/{location}", "*", SearchOption.AllDirectories))
+        cache.Clear();
+        foreach (string texturePath in texturePaths)
         {
-            string fileName = Path.GetFileNameWithoutExtension(fileLocation);
-            cache.Remove(fileName);
-            string tmodFilePath = fileLocation.Replace($"{ModSourcesDirectory}/", "").Split(".png")[0];
-            cache.Add(fileName, tmodFilePath);
-            System.Console.WriteLine(cache[fileName]);
+            if (texturePath.StartsWith($"{location}/", StringComparison.Ordinal))
+                cache[Path.GetFileName(texturePath)] = texturePath;
         }
-    }
-
-    public static string GetDynamicItemTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(ItemsAssetsLocation, fileName);
-    }
-    
-    public static string GetDynamicTileTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(TilesAssetsLocation, fileName);
-    }
-    
-    public static string GetDynamicBuffTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(BuffsAssetsLocation, fileName);
-    }
-    
-    public static string GetDynamicMinionTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(MinionsAssetsLocation, fileName);
-    }
-    
-    public static string GetDynamicProjectileTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(ProjectilesAssetsLocation, fileName);
-    }
-    
-    public static string GetDynamicRainTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(RainsAssetsLocation, fileName);
-    }
-    
-    public static string GetDynamicTreeTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(TreesAssetsLocation, fileName);
-    }
-    
-    public static string GetDynamicWallTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(WallsAssetsLocation, fileName);
-    }
-    
-    public static string GetDynamicWaterTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(WatersAssetsLocation, fileName);
-    }
-    
-    public static string GetDynamicSkyTexture(string fileName)
-    {
-        return GetNonNullDynamicTexture(SkiesAssetsLocation, fileName);
-    }
-    
-    public static string GetNonNullDynamicTexture(string parentDirectory, string fileName)
-    {
-        string dynamicTextureLocation = GetDynamicTexture(parentDirectory, fileName);
-        if (dynamicTextureLocation is null) throw AssetLoadException.FromMissingAsset(fileName, new FileNotFoundException($"Could not find {parentDirectory}/{fileName}"));
-        return dynamicTextureLocation;
-    }
-    
-    public static string GetDynamicTexture(string parentDirectory, string fileName)
-    {
-        string fullPath = $"{parentDirectory}/{fileName}";
-        if (ModContent.HasAsset(fullPath)) return fullPath;
-        foreach (string subdirectory in Directory.GetDirectories($"{ModSourcesDirectory}/{parentDirectory}"))
-        {
-            string dynamicSubDirectory = subdirectory.Replace($"{ModSourcesDirectory}/", "");
-            string possiblyNeededFile = GetDynamicTexture(dynamicSubDirectory, fileName); 
-            if (possiblyNeededFile is not null) 
-                return possiblyNeededFile;
-        }
-        
-        return null;
     }
 }

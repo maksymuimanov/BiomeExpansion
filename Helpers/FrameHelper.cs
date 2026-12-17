@@ -6,7 +6,8 @@ public static class FrameHelper
 {
     public const sbyte FrameSize = 16;
     public const sbyte FramePadding = 2;
-    private static readonly Vector2 Zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
+    // Evaluated per draw: drawToScreen changes with the lighting mode.
+    private static Vector2 Zero => Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
 
     /// <summary>
     /// Sets the horizontal frame of a tile to a random one within the given range.
@@ -19,7 +20,7 @@ public static class FrameHelper
     public static void SetRandomHorizontalFrame(int x, int y, int width, int height, int frameCount)
     {
         SetFrameX(x, y, width, height, WorldGen.genRand.Next(0, frameCount));
-        NetMessage.SendTileSquare(-1, x, y, width, height);
+        NetMessage.SendTileSquare(-1, x - width / 2, y - height + 1, width, height);
     }
     
     /// <summary>
@@ -32,7 +33,7 @@ public static class FrameHelper
     public static void SetRandomHorizontalFrame(int x, int y, int height, int frameCount)
     {
         SetFrameX(x, y, height, WorldGen.genRand.Next(0, frameCount));
-        NetMessage.SendTileSquare(-1, x, y, 1, height);
+        NetMessage.SendTileSquare(-1, x, y - height + 1, 1, height);
     }
 
     /// <summary>
@@ -46,7 +47,7 @@ public static class FrameHelper
         int randomFrame = WorldGen.genRand.Next(1, 15);
         SetFrameX(x, y, randomFrame);
         if (randomFrame > 4) SetFrameX(x, y - 1, randomFrame);
-        NetMessage.SendTileSquare(-1, x, y, 1, 2);
+        NetMessage.SendTileSquare(-1, x, y - 1, 1, 2);
     }
     
     /// <summary>
@@ -63,7 +64,7 @@ public static class FrameHelper
         if (topTile.HasTile && topTile.TileType == vineTile.TileType && bottomTile.HasTile && bottomTile.TileType == vineTile.TileType)
         {
             WorldGen.SquareTileFrame(x, y);
-            NetMessage.SendTileSquare(-1, x, y, -1);
+            NetMessage.SendTileSquare(-1, x, y);
         }
     }
     
@@ -79,8 +80,7 @@ public static class FrameHelper
     public static void SetFrameX(int x, int y, int width, int height, int frameNumber)
     {
         short currentFrame;
-        int start = -1;
-        if (width == 5) start = -2;
+        int start = -(width / 2);
         Tile tile = Main.tile[x + start, y];
         currentFrame = (short)(frameNumber * (FrameSize + FramePadding) * width);
         tile.TileFrameX = currentFrame;
@@ -223,6 +223,9 @@ public static class FrameHelper
                     Wiring.SkipWire(frameX + k, frameY + l);
             }
         }
+
+        if (Main.netMode != NetmodeID.SinglePlayer)
+            NetMessage.SendTileSquare(-1, frameX, frameY, tileX, tileY);
     }
 
     /// <summary>
@@ -271,15 +274,13 @@ public static class FrameHelper
     public static void DrawNPCWithGlowMask(SpriteBatch spriteBatch, string npcTexture, NPC npc, Vector2 screenPos)
     {
         var glowTextureLocation = $"{npcTexture}Glow";
-        glowTextureLocation = TextureHelper.DynamicNPCsTextures.ContainsKey(glowTextureLocation) ? glowTextureLocation : npcTexture;
+        glowTextureLocation = ModContent.HasAsset(glowTextureLocation) ? glowTextureLocation : npcTexture;
         var glowTexture = ModContent.Request<Texture2D>(glowTextureLocation).Value;
         spriteBatch.Draw(glowTexture, npc.Center - screenPos, npc.frame, Color.White * 0.6f, npc.rotation, new Vector2(npc.width/2, npc.height/2 - 2), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
     }
 
     public static void AnimateNPCWithDirection(NPC npc, int frameHeight, int animationSpeed)
     {
-        Vector2 direction = npc.velocity;
-        direction.Normalize();
         npc.spriteDirection = npc.direction = npc.velocity.X > 0 ? 1 : -1;
         AnimateNPC(npc, frameHeight, animationSpeed);
     }
@@ -327,7 +328,7 @@ public static class FrameHelper
     public static int GetAnimationOffset(ModTile tile, int x, int y, int frameCount, int width, int height, int animationFrameLength)
     {
         int frameSizeWithPadding = FrameSize + FramePadding;
-        int frameX = Main.tile[x, y].TileFrameX % (frameCount * width);
+        int frameX = Main.tile[x, y].TileFrameX % (frameSizeWithPadding * width);
         int frameY = Main.tile[x, y].TileFrameY % (frameSizeWithPadding * height);
         x -= frameX / frameSizeWithPadding;
         y -= frameY / frameSizeWithPadding;

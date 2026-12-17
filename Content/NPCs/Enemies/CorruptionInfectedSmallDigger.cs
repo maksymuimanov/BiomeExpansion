@@ -12,8 +12,8 @@ internal class CorruptionInfectedSmallDiggerHead : WormHead
 
     public override void SetDefaults()
     {
-        NPC.aiStyle = -1;
         NPC.CloneDefaults(NPCID.DiggerHead);
+        NPC.aiStyle = -1;
         NPC.damage = 30;
         NPC.defense = 2;
         NPC.lifeMax = 30;
@@ -89,8 +89,8 @@ internal class CorruptionInfectedSmallDiggerBody : WormBody
 
     public override void SetDefaults()
     {
-        NPC.aiStyle = -1;
         NPC.CloneDefaults(NPCID.DiggerBody);
+        NPC.aiStyle = -1;
         NPC.damage = 13;
         NPC.defense = 7;
         NPC.lifeMax = 30;
@@ -132,8 +132,8 @@ internal class CorruptionInfectedSmallDiggerTail : WormTail
 
     public override void SetDefaults()
     {
-        NPC.aiStyle = -1;
         NPC.CloneDefaults(NPCID.DiggerTail);
+        NPC.aiStyle = -1;
         NPC.damage = 15;
         NPC.defense = 15;
         NPC.lifeMax = 30;

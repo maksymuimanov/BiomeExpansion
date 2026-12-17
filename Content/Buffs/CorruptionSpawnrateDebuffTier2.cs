@@ -4,7 +4,7 @@ namespace BiomeExpansion.Content.Buffs
 {
     public class CorruptionSpawnrateDebuffTier2 : ModBuff
     {
-        public override string Texture => TextureHelper.DynamicBuffsTextures["CorruptionSpawnrateDebuffTier1"];
+        public override string Texture => TextureHelper.DynamicBuffsTextures["CorruptionSpawnrateDebuffTier2"];
 
         public override void SetStaticDefaults()
         {

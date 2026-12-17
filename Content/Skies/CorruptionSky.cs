@@ -11,7 +11,7 @@ public class CorruptionSky : CustomSky
 
     public override void Update(GameTime gameTime)
     {
-        if (!Main.LocalPlayer.InModBiome<CorruptionInfectedMushroomSurfaceBiome>() || Main.gameMenu) 
+        if (Main.gameMenu || !Main.LocalPlayer.InModBiome<CorruptionInfectedMushroomSurfaceBiome>()) 
             _isActive = false;
 
         if (_isActive)

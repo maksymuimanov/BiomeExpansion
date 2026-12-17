@@ -1,5 +1,3 @@
-using Humanizer;
-
 namespace BiomeExpansion.Core.Generation.Placers.Tiles;
 
 public class MainTilePlacer : ITilePlacer

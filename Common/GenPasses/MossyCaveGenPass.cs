@@ -15,7 +15,7 @@ public class MossyCaveGenPass(string name, double loadWeight) : GenPass(name, lo
 {
     protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
     { 
-        progress.Message = "Generating Cave Infected Mushroom biome...";
+        progress.Message = "Generating Mossy Cave biome...";
         GenerationHelper.CreateCaveBiomeBuilder()
             .Biome(BEBiome.MossyCave)
             .BiomePlacer(GenerationHelper.RectangleBiomePlacer)

@@ -4,7 +4,7 @@ namespace BiomeExpansion.Core.Generation.Placers.Tiles;
 
 public class DirtTilePlacer : ITilePlacer
 {
-    public static readonly int[] DisallowedTileReplacements = [TileID.LivingWood, TileID.BlueDungeonBrick, TileID.CrackedBlueDungeonBrick, TileID.PinkDungeonBrick, TileID.CrackedPinkDungeonBrick];
+    public static readonly int[] DisallowedTileReplacements = [TileID.LivingWood, TileID.BlueDungeonBrick, TileID.CrackedBlueDungeonBrick, TileID.GreenDungeonBrick, TileID.CrackedGreenDungeonBrick, TileID.PinkDungeonBrick, TileID.CrackedPinkDungeonBrick];
 
     public void PlaceTile(int x, int y, ushort tileType, ushort[] additionalTileTypes = null)
     {

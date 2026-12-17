@@ -11,8 +11,7 @@ public class SeaOatsPlacer : ISurfaceDecorationPlacer
         for (int i = 0; i <= horizontalRange; i++)
         {
             if (!PlantHelper.CheckTopPositionToPlace(1, GenerationTileData.ValidTiles[tile], x + i, y + 1)) return true;
-            WorldGen.PlaceTile(x + i, y, tile);
-            FrameHelper.SetFramingSeaOats(x + i, y);
+            if (WorldGen.PlaceTile(x + i, y, tile)) FrameHelper.SetFramingSeaOats(x + i, y);
         }
 
         return true;

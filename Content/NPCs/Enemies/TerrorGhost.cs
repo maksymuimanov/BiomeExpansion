@@ -57,7 +57,7 @@ public class TerrorGhost : ModNPC
     {
         Lighting.AddLight(NPC.Center, 0.8f, 0.0f, 0.6f);
         NPC.realLife = NPC.whoAmI;
-        if (NPC.ai[0] == 0)
+        if (NPC.ai[0] == 0 && Main.netMode != NetmodeID.MultiplayerClient)
         {
             var source = NPC.GetSource_FromAI();
             leftHandID = NPC.NewNPC(source, (int)NPC.Center.X - 40, (int)NPC.Bottom.Y + 20, ModContent.NPCType<TerrorGhostHand>(), ai0: NPC.whoAmI);
@@ -77,6 +77,7 @@ public class TerrorGhost : ModNPC
         {
             if (!NPC.Center.WithinRange(Main.player[NPC.target].Center, 20f))
             {
+                NPC.damage = NPC.defDamage;
                 Vector2 direction = Main.player[NPC.target].Center - NPC.Center;
                 direction.Normalize();
                 direction *= _baseSpeed;
@@ -187,7 +188,7 @@ public class TerrorGhostHand : ModNPC
         Lighting.AddLight(NPC.Center, 0.6f, 0.0f, 0.4f);
         int parentId = (int)NPC.ai[0];
         NPC parent = Main.npc[parentId];
-        if (NPC.ai[0] != 0 && parent != null && parent.active)
+        if (parent.active && parent.type == ModContent.NPCType<TerrorGhost>())
         {
             bool isRightHand = NPC.ai[1] == 1;
             NPC.TargetClosest(true);
@@ -230,6 +231,7 @@ public class TerrorGhostHand : ModNPC
         {
             _isPressed = false;
             NPC.scale = 1f;
+            NPC.defense = NPC.defDefense;
             NPC.spriteDirection = -1;
         }
     }
@@ -245,7 +247,8 @@ public class TerrorGhostHand : ModNPC
         _isPressed = true;
         NPC.damage = _damage;
         NPC.scale = 1.25f;
-        Main.npc[(int)NPC.ai[2]].Center = NPC.Center;
+        NPC otherHand = Main.npc[(int)NPC.ai[2]];
+        if (otherHand.active && otherHand.type == Type) otherHand.Center = NPC.Center;
         NPC.defense = 20;
         NPC.rotation = 0;
         NPC.spriteDirection = NPC.direction = NPC.velocity.X > 0 ? 1 : -1;

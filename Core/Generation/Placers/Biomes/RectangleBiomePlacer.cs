@@ -21,21 +21,21 @@ public class RectangleBiomePlacer : IBiomePlacer
 
     private void GenerateBiomeVertically(int x, int startY, int endY, List<TileGenerationStep> tileSteps, List<OreGenerationStep> oreSteps)
     {
-        for (int y = startY; y < endY + Main.rand.Next(BiomeHelper.MaximumBiomeTransitionLength); y++)
+        for (int y = startY; y < endY + WorldGen.genRand.Next(BiomeHelper.MaximumBiomeTransitionLength); y++)
             ProcessGeneration(x, y, tileSteps, oreSteps);
     }
 
     private void GenerateBiomeTransition(int y, int leftX, int rightX, List<TileGenerationStep> tileSteps, List<OreGenerationStep> oreSteps, List<WallGenerationStep> wallSteps)
     {
-        for (int x = leftX - Main.rand.Next(BiomeHelper.MaximumBiomeTransitionLength); x < leftX; x++)
+        for (int x = leftX - WorldGen.genRand.Next(BiomeHelper.MaximumBiomeTransitionLength); x < leftX; x++)
             ProcessGeneration(x, y, tileSteps, oreSteps, wallSteps);
-        for (int x = rightX; x < rightX + Main.rand.Next(BiomeHelper.MaximumBiomeTransitionLength); x++)
+        for (int x = rightX; x < rightX + WorldGen.genRand.Next(BiomeHelper.MaximumBiomeTransitionLength); x++)
             ProcessGeneration(x, y, tileSteps, oreSteps, wallSteps);
     }
 
     private void FinalizeGeneration(int x, int startY, int endY, List<GroundDecorationGenerationStep> groundDecorationSteps, List<WallGenerationStep> wallSteps)
     {
-        for (int y = startY; y < endY + Main.rand.Next(BiomeHelper.MaximumBiomeTransitionLength); y++)
+        for (int y = startY; y < endY + WorldGen.genRand.Next(BiomeHelper.MaximumBiomeTransitionLength); y++)
             ProcessFinalization(x, y, groundDecorationSteps, wallSteps);
     }
 

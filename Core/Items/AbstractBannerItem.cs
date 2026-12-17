@@ -1,14 +1,14 @@
 using BiomeExpansion.Content.Tiles.Banners;
 using Terraria.Localization;
 
-namespace BiomeExpansion.Core.Item;
+namespace BiomeExpansion.Core.Items;
 
 public abstract class AbstractBannerItem : ModItem, ILocalizedModType
 {
     public virtual int BannerTileStyle => 0;
     public virtual int BonusNPCID => Banners.GetBannerNPC(BannerTileStyle);    public virtual LocalizedText NPCName => NPCLoader.GetNPC(BonusNPCID).DisplayName;
-    public override LocalizedText DisplayName => Language.GetOrRegister("Mods.BiomeExpansion.Items.Placeables.FormattedBannerName").WithFormatArgs(NPCName.ToString());
-    public override LocalizedText Tooltip => Language.GetOrRegister("Mods.BiomeExpansion.Items.Placeables.FormattedBannerTooltip").WithFormatArgs(NPCName.ToString());
+    public override LocalizedText DisplayName => Language.GetOrRegister("Mods.BiomeExpansion.Items.Placeables.FormattedBannerName").WithFormatArgs(NPCName);
+    public override LocalizedText Tooltip => Language.GetOrRegister("Mods.BiomeExpansion.Items.Placeables.FormattedBannerTooltip").WithFormatArgs(NPCName);
     public override void SetStaticDefaults() => ItemID.Sets.KillsToBanner[Type] = ItemID.Sets.DefaultKillsForBannerNeeded;
     public override void SetDefaults()
     {

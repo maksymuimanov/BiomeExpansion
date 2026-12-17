@@ -12,10 +12,11 @@ public static class NPCHelper
     /// </param>
     public static void AdjustExpertMode(NPC npc, bool isKnockbackIncreased = true)
     {
-        if (!Main.expertMode) return;
+        // Master Mode also counts as Expert Mode; AdjustMasterMode handles it on its own.
+        if (!Main.expertMode || Main.masterMode) return;
         npc.lifeMax = (int)(npc.lifeMax * 1.75f);
         npc.damage = (int)(npc.damage * 1.75f);
-        if (isKnockbackIncreased) npc.knockBackResist = (int)(npc.knockBackResist + 0.1f);
+        if (isKnockbackIncreased) npc.knockBackResist = MathHelper.Max(0f, npc.knockBackResist - 0.1f);
     }
 
     /// <summary>
@@ -31,7 +32,7 @@ public static class NPCHelper
         if (!Main.masterMode) return;
         npc.lifeMax = (int)(npc.lifeMax * 2.5f);
         npc.damage = (int)(npc.damage * 2.5f);
-        if (isKnockbackIncreased) npc.knockBackResist = (int)(npc.knockBackResist + 0.2f);
+        if (isKnockbackIncreased) npc.knockBackResist = MathHelper.Max(0f, npc.knockBackResist - 0.2f);
     }
     
     /// <summary>

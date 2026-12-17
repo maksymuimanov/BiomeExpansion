@@ -11,7 +11,7 @@ public class CrimsonSky : CustomSky
 
     public override void Update(GameTime gameTime)
     {
-        if (!Main.LocalPlayer.InModBiome<CrimsonInfectedMushroomSurfaceBiome>() || Main.gameMenu) 
+        if (Main.gameMenu || !Main.LocalPlayer.InModBiome<CrimsonInfectedMushroomSurfaceBiome>()) 
             _isActive = false;
 
         if (_isActive)

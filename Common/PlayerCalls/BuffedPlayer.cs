@@ -21,10 +21,7 @@ public class BuffedPlayer : ModPlayer
         if (isSporeInfected)
         {
             Player.lifeRegenTime = 0;
-            if (Main.rand.NextBool(2))
-            {
-                Player.lifeRegen -= 2;
-            }
+            Player.lifeRegen -= 1;
         }
     }
 

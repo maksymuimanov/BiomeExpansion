@@ -9,8 +9,9 @@ public static class BackgroundHelper
     private const float BackgroundScaleMultiplier = 2f;
     private static readonly FieldInfo ScreenOffField = typeof(Main).GetField("screenOff", BindingFlags.Instance | BindingFlags.NonPublic);
     private static readonly FieldInfo ScAdjField = typeof(Main).GetField("scAdj", BindingFlags.Instance | BindingFlags.NonPublic);
-    private static readonly float ScreenOff = (float)ScreenOffField.GetValue(Main.instance)!;
-    private static readonly float ScAdj = (float)ScAdjField.GetValue(Main.instance)!;
+    // The game recalculates these while drawing, so they must not be cached.
+    private static float ScreenOff => (float)ScreenOffField.GetValue(Main.instance)!;
+    private static float ScAdj => (float)ScAdjField.GetValue(Main.instance)!;
     
     /// <summary>
     /// Draws a repeating background layer with parallax scrolling based on

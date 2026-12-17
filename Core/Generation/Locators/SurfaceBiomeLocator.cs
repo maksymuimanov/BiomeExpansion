@@ -24,7 +24,13 @@ public class SurfaceBiomeLocator : IBiomeLocator
             }
         }
 
-        return result;
+        return KeepInsideWorld(result, width);
+    }
+
+    private static KeyValuePair<int, int> KeepInsideWorld(KeyValuePair<int, int> coordinates, int width)
+    {
+        int leftX = Utils.Clamp(coordinates.Key, BiomeHelper.WorldEdgePadding, Main.maxTilesX - BiomeHelper.WorldEdgePadding - width);
+        return new KeyValuePair<int, int>(leftX, leftX + width);
     }
 
     public KeyValuePair<int, int> GetBiomeYCoordinates(int height)

@@ -1,4 +1,4 @@
-namespace BiomeExpansion.Core.Projectile;
+namespace BiomeExpansion.Core.Projectiles;
 
 public abstract class SandBallProjectile : ModProjectile
 {

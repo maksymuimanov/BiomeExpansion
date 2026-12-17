@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace BiomeExpansion.Content.Tiles.Furniture
+﻿namespace BiomeExpansion.Content.Tiles.Furniture
 {
     public class CrimsonDeadWood : ModTile
     {
@@ -12,7 +6,7 @@ namespace BiomeExpansion.Content.Tiles.Furniture
 
         public override void SetStaticDefaults()
         {
-            TileHelper.SetPlatform(this);
+            TileHelper.SetWood(Type);
             HitSound = SoundID.Dig;
             DustType = DustID.Shadewood;
             AddMapEntry(Color.Brown);

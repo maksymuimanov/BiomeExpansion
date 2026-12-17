@@ -11,7 +11,7 @@ namespace BiomeExpansion
     {
         public override void Load()
         {
-            TextureHelper.LoadDynamicTextures();
+            TextureHelper.LoadDynamicTextures(this);
             if (Main.netMode != NetmodeID.Server)
             {
                 SkyManager.Instance["BiomeExpansion:CorruptionInfectedMushroomSurfaceBiome"] = new CorruptionSky();

@@ -8,6 +8,8 @@ using Terraria.ModLoader;
 
 namespace BiomeExpansion.Test;
 
+#if DEBUG
+// Debug builds only: these hotkeys place tiles in whatever world is loaded.
 public class TestSystem : ModSystem
 {
     public static bool JustPressed(Keys key) {
@@ -30,3 +32,4 @@ public class TestSystem : ModSystem
         if (frameCount != 0) FrameHelper.SetRandomHorizontalFrame(x, y, width, height, frameCount);
     }
 }
+#endif

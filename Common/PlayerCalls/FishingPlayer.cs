@@ -6,7 +6,8 @@ namespace BiomeExpansion.Common.PlayerCalls;
 public class FishingPlayer : ModPlayer
 {
 	public override void ModifyFishingAttempt(ref FishingAttempt attempt) {
-		if (!attempt.crate) {
+		bool inInfectedMushroomBiome = Player.InModBiome<CorruptionInfectedMushroomSurfaceBiome>() || Player.InModBiome<CrimsonInfectedMushroomSurfaceBiome>();
+		if (inInfectedMushroomBiome && !attempt.crate) {
 			if (Main.rand.NextBool(10)) {
 				attempt.crate = true;
 			}

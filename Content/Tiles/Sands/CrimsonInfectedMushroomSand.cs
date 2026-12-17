@@ -1,6 +1,6 @@
 ﻿using BiomeExpansion.Content.Tiles.Biome;
 using BiomeExpansion.Content.Tiles.Stones;
-using BiomeExpansion.Core.Projectile;
+using BiomeExpansion.Core.Projectiles;
 
 namespace BiomeExpansion.Content.Tiles.Sands;
 

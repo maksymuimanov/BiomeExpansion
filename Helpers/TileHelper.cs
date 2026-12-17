@@ -14,6 +14,7 @@ public static class TileHelper
         Main.tileSolid[type] = true;
         Main.tileMerge[type][dirt] = true;
         Main.tileMerge[type][ModContent.TileType<CorruptionInfectedMushroomWood>()] = true;
+        Main.tileMerge[type][ModContent.TileType<CrimsonInfectedMushroomWood>()] = true;
         Main.tileMergeDirt[type] = true;
         Main.tileBlockLight[type] = true;
         Main.tileLighted[type] = true;
@@ -537,7 +538,6 @@ public static class TileHelper
         Main.tileWaterDeath[tile.Type] = false;
         TileObjectData.newTile.LavaDeath = false;
         TileObjectData.newTile.LavaPlacement = LiquidPlacement.Allowed;
-        TileObjectData.addTile(tile.Type);
         TileID.Sets.HasOutlines[tile.Type] = true;
         TileObjectData.newTile.Width = 2;
         TileObjectData.newTile.Height = 4;

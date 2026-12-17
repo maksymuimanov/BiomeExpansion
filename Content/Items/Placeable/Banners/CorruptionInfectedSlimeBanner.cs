@@ -1,4 +1,4 @@
-using BiomeExpansion.Core.Item;
+using BiomeExpansion.Core.Items;
 
 namespace BiomeExpansion.Content.Items.Placeable.Banners;
 

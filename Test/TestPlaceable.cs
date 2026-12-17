@@ -5,7 +5,7 @@ namespace BiomeExpansion.Test;
 
 public class TestPlaceable : ModItem
 {
-    public override string Texture => TextureHelper.GetDynamicBuffTexture("CrimsonSporeInfectionDebuff");
+    public override string Texture => TextureHelper.DynamicBuffsTextures["CrimsonSporeInfectionDebuff"];
     
     public override void SetDefaults()
     {
