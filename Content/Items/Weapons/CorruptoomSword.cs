@@ -21,11 +21,6 @@ public class CorruptoomSword : ModItem
         Item.UseSound = SoundID.Item1;
     }
 
-    public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
-    {
-        FrameHelper.DrawItemWithGlowMask(spriteBatch, Texture, Item, rotation);
-    }
-
     public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
     {
         // ParticleOrchestraHelper.SpawnOnHit(new TrueNightEdgeParticleOrchestraType(), player.whoAmI, target, [new Color(0.4f, 0.2f, 0.7f, 0.5f), new Color(0.2f, 0.9f, 0.3f, 0.5f)], DustID.GreenTorch);

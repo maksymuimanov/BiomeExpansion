@@ -35,6 +35,6 @@ public class CrimsonInfectedMushroomWoodTorch : ModItem
 
     public override void PostUpdate()
     {
-        Lighting.AddLight((int)((Item.position.X + Item.width / 2) / 16f), (int)((Item.position.Y + Item.height / 2) / 16f), 0f, 0.3f, 1.2f);
+        Lighting.AddLight((int)((Item.position.X + Item.width / 2) / 16f), (int)((Item.position.Y + Item.height / 2) / 16f), 1.5f, 0.7f, 0.1f);
     }
 }

@@ -19,9 +19,4 @@ public class CorruptoomPickaxe : ModItem
         Item.pick = 60;
         Item.attackSpeedOnlyAffectsWeaponAnimation = true;
     }
-
-    public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
-    {
-        FrameHelper.DrawItemWithGlowMask(spriteBatch, Texture, Item, rotation);
-    }
 }

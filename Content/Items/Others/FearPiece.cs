@@ -33,6 +33,14 @@ public class FearPiece : ModItem
         return false;
     }
 
+    public override Color? GetAlpha(Color lightColor) => Color.White;
+
+    public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
+    {
+        GlowHelper.DrawBloom(spriteBatch, Item.Center - Main.screenPosition, InfectionPalette.Terror, 110f, 0.5f * GlowHelper.Pulse(whoAmI));
+        return true;
+    }
+
     public override void PostUpdate() {
         Lighting.AddLight(Item.Center, Color.Red.ToVector3() * 0.75f * Main.essScale);
     }

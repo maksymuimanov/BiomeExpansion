@@ -22,7 +22,7 @@ public class CrimsonInfectedMushroomOats : ModTile
     
     public override bool PreDraw(int i, int j, SpriteBatch spriteBatch) 
     {
-		FrameHelper.DrawTileWithGlowMask(spriteBatch, Texture, i, j, 1, 2);
+        FrameHelper.DrawTileWithGlowMask(spriteBatch, Texture, i, j);
         return false;
 	}
 

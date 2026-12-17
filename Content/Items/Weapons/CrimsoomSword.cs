@@ -21,11 +21,6 @@ public class CrimsoomSword : ModItem
         Item.UseSound = SoundID.Item1;
     }
     
-    public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
-    {
-        FrameHelper.DrawItemWithGlowMask(spriteBatch, Texture, Item, rotation);
-    }
-
     public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
     {
         // ParticleOrchestraHelper.SpawnOnHit(new TrueNightEdgeParticleOrchestraType(), player.whoAmI, target, [new Color(0.6f, 0.1f, 0.1f, 0.5f), Color.Gold], DustID.CrimsonTorch);

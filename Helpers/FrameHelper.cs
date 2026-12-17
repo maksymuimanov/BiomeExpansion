@@ -1,4 +1,6 @@
-﻿using Terraria.ObjectData;
+﻿using BiomeExpansion.Common.Visuals;
+using Terraria.GameContent.Drawing;
+using Terraria.ObjectData;
 
 namespace BiomeExpansion.Helpers;
 
@@ -229,54 +231,58 @@ public static class FrameHelper
     }
 
     /// <summary>
-    /// Draws a tile at the specified coordinates with its glow mask.
-    /// The tile is drawn with the color obtained from <see cref="Lighting.GetColor(int, int)"/>, and the glow mask is drawn on top of it with a white color.
+    /// Draws a tile together with its glow mask, for tiles that replace the game's own drawing.
     /// </summary>
     /// <param name="spriteBatch">The SpriteBatch to draw with.</param>
-    /// <param name="tileTexture">The name of the texture of the tile to be drawn.</param>
+    /// <param name="tileTexture">The path of the tile's texture. Its glow mask has the same path with "Glow" at the end.</param>
     /// <param name="x">The x-coordinate of the tile to be drawn.</param>
     /// <param name="y">The y-coordinate of the tile to be drawn.</param>
-    /// <param name="width">The width of the tile to be drawn.</param>
-    /// <param name="height">The height of the tile to be drawn.</param>
-    public static void DrawTileWithGlowMask(SpriteBatch spriteBatch, string tileTexture, int x, int y, int width = 1, int height = 1)
+    public static void DrawTileWithGlowMask(SpriteBatch spriteBatch, string tileTexture, int x, int y)
     {
-        var tile = Framing.GetTileSafely(x, y);
-        var glowTextureLocation = $"{tileTexture}Glow";
-        var sourceRect = new Rectangle(tile.TileFrameX, tile.TileFrameY, FrameSize, FrameSize);
-        var texture = ModContent.Request<Texture2D>(tileTexture).Value;
-        var glowTexture = ModContent.Request<Texture2D>(glowTextureLocation).Value;
-        var vector = new Vector2(x * FrameSize - (int)Main.screenPosition.X, y * FrameSize - (int)Main.screenPosition.Y) + Zero;
-        spriteBatch.Draw(texture, vector, sourceRect, 
-            Lighting.GetColor(x, y), 0f, default, 1f, SpriteEffects.None, 0f
-        );
-        spriteBatch.Draw(glowTexture, vector, sourceRect, 
-            Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f
-        );
+        Tile tile = Main.tile[x, y];
+        if (!TileDrawing.IsVisible(tile)) return;
+        Texture2D texture = Main.instance.TilesRenderer.GetTileDrawTexture(tile, x, y);
+        Color color = tile.IsTileFullbright ? Color.White : Lighting.GetColor(x, y);
+        GetTileDrawPlacement(x, y, out Vector2 position, out Rectangle source, out SpriteEffects effects);
+        spriteBatch.Draw(texture, position, source, color, 0f, Vector2.Zero, 1f, effects, 0f);
+        if (GlowHelper.TryGetGlowMask(tileTexture, out Texture2D glowMask))
+            spriteBatch.Draw(glowMask, position, source, TileGlow.GetMaskColor(x, y), 0f, Vector2.Zero, 1f, effects, 0f);
     }
 
     /// <summary>
-    /// Draws an item at its center position with a glow mask.
-    /// The glow mask is drawn with a white color and the item is drawn on top of it with its regular color and alpha.
+    /// Draws only the glow mask of a tile, following half blocks and slopes.
     /// </summary>
-    /// <param name="spriteBatch">The SpriteBatch to draw with.</param>
-    /// <param name="itemTexture">The name of the texture of the item to be drawn.</param>
-    /// <param name="item">The item to be drawn.</param>
-    /// <param name="rotation">The rotation of the item to be drawn.</param>
-    public static void DrawItemWithGlowMask(SpriteBatch spriteBatch, string itemTexture, Item item, float rotation)
+    public static void DrawTileGlowMask(SpriteBatch spriteBatch, Texture2D glowMask, int x, int y, Color color)
     {
-        var glowTextureLocation = $"{itemTexture}Glow";
-        var glowTexture = ModContent.Request<Texture2D>(glowTextureLocation).Value;
-        Vector2 origin = new Vector2(glowTexture.Width / 2f, glowTexture.Height / 2f);
-        Color color = new Color(250, 250, 250, item.alpha);
-        spriteBatch.Draw(glowTexture, item.Center - Main.screenPosition, null, color, rotation, origin, 1f, SpriteEffects.None, 0f);
+        const int stripWidth = 2;
+        Tile tile = Main.tile[x, y];
+        GetTileDrawPlacement(x, y, out Vector2 position, out Rectangle source, out SpriteEffects effects);
+        if (tile.Slope == SlopeType.Solid || !Main.tileSolid[tile.TileType] || TileID.Sets.Platforms[tile.TileType])
+        {
+            if (tile.IsHalfBlock) source.Height = FrameSize / 2;
+            spriteBatch.Draw(glowMask, position, source, color, 0f, Vector2.Zero, 1f, effects, 0f);
+            return;
+        }
+
+        bool isCutOnRight = tile.Slope is SlopeType.SlopeDownLeft or SlopeType.SlopeUpLeft;
+        bool isFloor = tile.Slope is SlopeType.SlopeDownLeft or SlopeType.SlopeDownRight;
+        for (int offsetX = 0; offsetX < FrameSize; offsetX += stripWidth)
+        {
+            int cut = isCutOnRight ? offsetX : FrameSize - stripWidth - offsetX;
+            Rectangle strip = new Rectangle(source.X + offsetX, isFloor ? source.Y : source.Y + cut, stripWidth, FrameSize - cut);
+            spriteBatch.Draw(glowMask, position + new Vector2(offsetX, isFloor ? cut : 0), strip, color, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        }
     }
 
-    public static void DrawNPCWithGlowMask(SpriteBatch spriteBatch, string npcTexture, NPC npc, Vector2 screenPos)
+    private static void GetTileDrawPlacement(int x, int y, out Vector2 position, out Rectangle source, out SpriteEffects effects)
     {
-        var glowTextureLocation = $"{npcTexture}Glow";
-        glowTextureLocation = ModContent.HasAsset(glowTextureLocation) ? glowTextureLocation : npcTexture;
-        var glowTexture = ModContent.Request<Texture2D>(glowTextureLocation).Value;
-        spriteBatch.Draw(glowTexture, npc.Center - screenPos, npc.frame, Color.White * 0.6f, npc.rotation, new Vector2(npc.width/2, npc.height/2 - 2), npc.scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        Tile tile = Main.tile[x, y];
+        short frameX = tile.TileFrameX;
+        short frameY = tile.TileFrameY;
+        Main.instance.TilesRenderer.GetTileDrawData(x, y, tile, tile.TileType, ref frameX, ref frameY, out int width, out int height, out int top,
+            out int halfBrickHeight, out int addFrameX, out int addFrameY, out effects, out _, out _, out _);
+        position = new Vector2(x * FrameSize - (int)Main.screenPosition.X - (width - FrameSize) / 2f, y * FrameSize - (int)Main.screenPosition.Y + top + halfBrickHeight) + Zero;
+        source = new Rectangle(frameX + addFrameX, frameY + addFrameY, width, height);
     }
 
     public static void AnimateNPCWithDirection(NPC npc, int frameHeight, int animationSpeed)

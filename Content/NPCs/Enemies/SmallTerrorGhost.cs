@@ -57,11 +57,6 @@ public class SmallTerrorGhost : ModNPC
         }
     }
 
-    public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-    {
-        FrameHelper.DrawNPCWithGlowMask(spriteBatch, Texture, NPC, screenPos);
-    }
-
     public override void FindFrame(int frameHeight)
     {
         Lighting.AddLight(NPC.Center, 0.6f, 0.0f, 0.4f);

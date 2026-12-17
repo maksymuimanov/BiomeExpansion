@@ -19,7 +19,7 @@ public class CrimsonInfectedMushroomWoodChandelier : ModTile
     public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
     {
         Tile tile = Main.tile[i, j];
-        if (tile.TileFrameX < 18)
+        if (tile.TileFrameX < 54)
         {
             r = 1.5f;
             g = 0.7f;

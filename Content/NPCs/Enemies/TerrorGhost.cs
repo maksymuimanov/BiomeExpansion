@@ -91,11 +91,6 @@ public class TerrorGhost : ModNPC
         }
     }
 
-    public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-    {
-        FrameHelper.DrawNPCWithGlowMask(spriteBatch, Texture, NPC, screenPos);
-    }
-
     public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
     {
         bestiaryEntry.Info.AddRange([
@@ -148,6 +143,8 @@ public class TerrorGhostHand : ModNPC
         NPC.knockBackResist = 0.8f;
         NPC.noGravity = true;
         NPC.noTileCollide = true;
+        // Only drawn over the players, see DrawBehind.
+        NPC.hide = true;
         NPC.HitSound = SoundID.NPCHit36;
         NPCHelper.AdjustExpertMode(NPC);
         NPCHelper.AdjustMasterMode(NPC);
@@ -233,11 +230,6 @@ public class TerrorGhostHand : ModNPC
         player.velocity *= 0;
         player.Center = NPC.Center;
         Lighting.AddLight(NPC.Center, 1.9f, 0.0f, 1.7f);
-    }
-
-    public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-    {
-        FrameHelper.DrawNPCWithGlowMask(spriteBatch, Texture, NPC, screenPos);
     }
 
     public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)

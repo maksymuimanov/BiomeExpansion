@@ -20,7 +20,7 @@ public class CorruptionInfectedMushroomWoodCandelabra : ModTile
     public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
     {
         Tile tile = Main.tile[i, j];
-        if (tile.TileFrameX < 18)
+        if (tile.TileFrameX < 36)
         {
             r = 0f;
             g = 0.6f;
@@ -41,7 +41,7 @@ public class CorruptionInfectedMushroomWoodCandelabra : ModTile
 
     public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
     {
-        if (Main.tile[i, j].TileFrameX < 18)
+        if (Main.tile[i, j].TileFrameX < 36)
             FrameHelper.DrawFlameSparks(DustID.BlueFlare, 5, i, j);
     }
     

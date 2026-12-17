@@ -25,7 +25,7 @@ public class GiantDeadCorruptionInfectedMushroom : ModTile
 
     public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
     {
-        FrameHelper.DrawTileWithGlowMask(spriteBatch, Texture, i, j, 5, 5);
+        FrameHelper.DrawTileWithGlowMask(spriteBatch, Texture, i, j);
         return false;
     }
 

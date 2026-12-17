@@ -18,6 +18,12 @@ public class CorruptionInfectedMushroomCaveVines : ModTile
         AddMapEntry(Color.Purple);
     }
 
+    public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
+    {
+        FrameHelper.DrawTileWithGlowMask(spriteBatch, Texture, i, j);
+        return false;
+    }
+
     public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
     {
         if (fail || effectOnly || noItem || Main.netMode == NetmodeID.MultiplayerClient) return;

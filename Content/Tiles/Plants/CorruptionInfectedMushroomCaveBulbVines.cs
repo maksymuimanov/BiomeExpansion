@@ -1,4 +1,5 @@
-﻿using BiomeExpansion.Content.Tiles.Stones;
+﻿using BiomeExpansion.Common.Visuals;
+using BiomeExpansion.Content.Tiles.Stones;
 using BiomeExpansion.Core.Generation;
 using Terraria.ObjectData;
 
@@ -19,23 +20,18 @@ public class CorruptionInfectedMushroomCaveBulbVines : ModTile
 
     public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
     {
-		FrameHelper.DrawTileWithGlowMask(spriteBatch, Texture, i, j, 1, 1);
+        FrameHelper.DrawTileWithGlowMask(spriteBatch, Texture, i, j);
         return false;
 	}
 
     public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
     {
         Tile tile = Framing.GetTileSafely(i, j);
-        short tileFrameX = tile.TileFrameX, tileFrameY = tile.TileFrameY;
-        if (tileFrameY >= 72
-            || (tileFrameX >= 18 && tileFrameX <= 54 && tileFrameY == 36)
-            || (tileFrameX >= 108 && tileFrameX <= 144 && tileFrameY == 54)
-            || tileFrameX == 162 
-            || tileFrameX == 216)
-            {
-                r = 0.25f;
-                g = 0.35f;
-                b = 0.55f;
-            }
+        if (TileGlow.HasBulb(tile.TileFrameX, tile.TileFrameY))
+        {
+            r = 0.25f;
+            g = 0.35f;
+            b = 0.55f;
+        }
     }
 }

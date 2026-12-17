@@ -1,4 +1,5 @@
-﻿using ReLogic.Content;
+﻿using BiomeExpansion.Content.Dusts;
+using ReLogic.Content;
 
 namespace BiomeExpansion.Content.Waters;
 
@@ -13,7 +14,7 @@ public class CrimsonInfectedMushroomWaterStyle : ModWaterStyle
 
     public override int GetSplashDust()
     {
-        return DustID.Crimson;
+        return ModContent.DustType<CrimsonWaterSplash>();
     }
 
     public override int GetDropletGore()
@@ -23,9 +24,9 @@ public class CrimsonInfectedMushroomWaterStyle : ModWaterStyle
         
     public override void LightColorMultiplier(ref float r, ref float g, ref float b)
     {
-        r = 1;
-        g = 1;
-        b = 1;
+        r = 1f;
+        g = 0.92f;
+        b = 0.9f;
     }
 
     public override Color BiomeHairColor()
