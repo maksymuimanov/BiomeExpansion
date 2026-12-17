@@ -6,6 +6,6 @@ public class CorruptionInfectedMushroomWaterfallStyle : ModWaterfallStyle
 
     public override void AddLight(int i, int j)
     {
-        Lighting.AddLight(new Vector2(i, j).ToWorldCoordinates(), InfectionPalette.CorruptionTip.ToVector3() * 0.15f);
+        Lighting.AddLight(new Vector2(i, j).ToWorldCoordinates(), InfectionPalette.CorruptionTip.ToVector3() * 0.07f);
     }
 }

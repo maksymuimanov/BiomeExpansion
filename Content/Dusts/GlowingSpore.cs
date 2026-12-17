@@ -14,7 +14,7 @@ public class GlowingSpore : ModDust
         public readonly float SwayOffset = Main.rand.NextFloat(MathHelper.TwoPi);
         public float Gravity;
         public bool IsBubble;
-        public float Brightness = 1f;
+        public float Brightness = 0.65f;
     }
 
     public override string Texture => "BiomeExpansion/Assets/Effects/SporeDust";
@@ -91,7 +91,7 @@ public class GlowingSpore : ModDust
         dust.velocity *= 0.985f;
         dust.velocity.Y += data.Gravity;
         dust.rotation += dust.velocity.X * 0.05f;
-        Lighting.AddLight(dust.position, dust.color.ToVector3() * 0.18f * dust.scale * GetOpacity(data) * data.Brightness);
+        Lighting.AddLight(dust.position, dust.color.ToVector3() * 0.1f * dust.scale * GetOpacity(data) * data.Brightness);
         return false;
     }
 

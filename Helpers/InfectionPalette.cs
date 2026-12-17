@@ -13,5 +13,4 @@ public static class InfectionPalette
     public static readonly Color CrimsonFlame = new(255, 130, 40);
     public static readonly Color Fear = new(255, 90, 190);
     public static readonly Color Terror = new(255, 50, 100);
-    public static readonly Color DeepStone = new(90, 140, 190);
 }

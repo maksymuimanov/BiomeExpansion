@@ -179,7 +179,7 @@ Items: {
 
 	Placeables: {
 		FormattedBannerName: "{0} Banner"
-		FormattedBannerTooltip: "Nearby players get a bonus against: {0}"
+		FormattedBannerTooltip: Nearby players get a bonus against: {0}
 	}
 
 	InfectedMushroomDirt: {
@@ -759,7 +759,9 @@ NPCs: {
 Projectiles: {
 	CorruptionInfectedMushroomFallingSandProjectile.DisplayName: Corruption Infected Mushroom Falling Sand Projectile
 	CorruptionInfectedMushroomSandGunProjectile.DisplayName: Corruption Infected Mushroom Sand Gun Projectile
+	CorruptoomSwordSwing.DisplayName: Corruptoom Sword
 	CrimsonInfectedMushroomFallingSandProjectile.DisplayName: Crimson Infected Mushroom Falling Sand Projectile
 	CrimsonInfectedMushroomSandGunProjectile.DisplayName: Crimson Infected Mushroom Sand Gun Projectile
+	CrimsoomSwordSwing.DisplayName: Crimsoom Sword
 	TestMinion.DisplayName: Test Minion
 }

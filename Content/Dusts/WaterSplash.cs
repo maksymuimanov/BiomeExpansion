@@ -11,7 +11,7 @@ public abstract class WaterSplash : GlowingSpore
     {
         base.OnSpawn(dust);
         dust.color = SplashColor;
-        MakeDrop(dust, 0.12f, 0.45f);
+        MakeDrop(dust, 0.12f, 0.35f);
     }
 }
 

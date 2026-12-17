@@ -250,28 +250,12 @@ public static class FrameHelper
     }
 
     /// <summary>
-    /// Draws only the glow mask of a tile, following half blocks and slopes.
+    /// Draws only the glow mask of a tile. Made for plants and decorations, it does not follow slopes.
     /// </summary>
     public static void DrawTileGlowMask(SpriteBatch spriteBatch, Texture2D glowMask, int x, int y, Color color)
     {
-        const int stripWidth = 2;
-        Tile tile = Main.tile[x, y];
         GetTileDrawPlacement(x, y, out Vector2 position, out Rectangle source, out SpriteEffects effects);
-        if (tile.Slope == SlopeType.Solid || !Main.tileSolid[tile.TileType] || TileID.Sets.Platforms[tile.TileType])
-        {
-            if (tile.IsHalfBlock) source.Height = FrameSize / 2;
-            spriteBatch.Draw(glowMask, position, source, color, 0f, Vector2.Zero, 1f, effects, 0f);
-            return;
-        }
-
-        bool isCutOnRight = tile.Slope is SlopeType.SlopeDownLeft or SlopeType.SlopeUpLeft;
-        bool isFloor = tile.Slope is SlopeType.SlopeDownLeft or SlopeType.SlopeDownRight;
-        for (int offsetX = 0; offsetX < FrameSize; offsetX += stripWidth)
-        {
-            int cut = isCutOnRight ? offsetX : FrameSize - stripWidth - offsetX;
-            Rectangle strip = new Rectangle(source.X + offsetX, isFloor ? source.Y : source.Y + cut, stripWidth, FrameSize - cut);
-            spriteBatch.Draw(glowMask, position + new Vector2(offsetX, isFloor ? cut : 0), strip, color, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-        }
+        spriteBatch.Draw(glowMask, position, source, color, 0f, Vector2.Zero, 1f, effects, 0f);
     }
 
     private static void GetTileDrawPlacement(int x, int y, out Vector2 position, out Rectangle source, out SpriteEffects effects)

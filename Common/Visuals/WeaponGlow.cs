@@ -10,29 +10,31 @@ namespace BiomeExpansion.Common.Visuals;
 /// </summary>
 public class WeaponGlow : GlobalItem
 {
+    public const float MaskOpacity = 0.6f;
+
     public override bool AppliesToEntity(Item entity, bool lateInstantiation) => entity.ModItem?.Mod is BiomeExpansion;
 
     public override bool PreDrawInWorld(Item item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
     {
         if (!GlowHelper.TryGetGlowMask(item.ModItem.Texture, out Texture2D glowMask) || !TryGetPalette(item.type, out Color core, out _)) return true;
         Vector2 position = GetWorldDrawPosition(item, glowMask);
-        GlowHelper.DrawBloom(spriteBatch, position, core, 110f * scale, 0.4f * GlowHelper.Pulse(whoAmI));
-        GlowHelper.DrawAura(spriteBatch, TextureAssets.Item[item.type].Value, position, core, rotation, scale, 0.3f);
+        GlowHelper.DrawBloom(spriteBatch, position, core, 90f * scale, 0.15f * GlowHelper.Pulse(whoAmI));
+        GlowHelper.DrawAura(spriteBatch, TextureAssets.Item[item.type].Value, position, core, rotation, scale, 0.1f);
         return true;
     }
 
     public override void PostDrawInWorld(Item item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
     {
         if (!GlowHelper.TryGetGlowMask(item.ModItem.Texture, out Texture2D glowMask)) return;
-        spriteBatch.Draw(glowMask, GetWorldDrawPosition(item, glowMask), null, Color.White * GlowHelper.Pulse(whoAmI), rotation, glowMask.Size() / 2f, scale, SpriteEffects.None, 0f);
+        spriteBatch.Draw(glowMask, GetWorldDrawPosition(item, glowMask), null, Color.White * (GlowHelper.Pulse(whoAmI) * MaskOpacity), rotation, glowMask.Size() / 2f, scale, SpriteEffects.None, 0f);
     }
 
     public override void MeleeEffects(Item item, Player player, Rectangle hitbox)
     {
         if (Main.dedServ || !TryGetPalette(item.type, out Color core, out Color tip)) return;
         Color color = Main.rand.NextBool() ? core : tip;
-        Lighting.AddLight(hitbox.Center.ToVector2(), color.ToVector3() * 0.35f);
-        if (Main.rand.NextBool(3))
+        Lighting.AddLight(hitbox.Center.ToVector2(), color.ToVector3() * 0.2f);
+        if (Main.rand.NextBool(8))
             GlowingSpore.SpawnBurst(hitbox.TopLeft(), hitbox.Width, hitbox.Height, new Vector2(player.direction * 1.5f, 0f), color);
     }
 
@@ -80,7 +82,7 @@ public class HeldItemGlowLayer : PlayerDrawLayer
             DrawData drawData = drawInfo.DrawDataCache[i];
             if (drawData.texture != itemTexture) continue;
             drawData.texture = glowMask;
-            drawData.color = Color.White * GlowHelper.Pulse(speed: 3f);
+            drawData.color = Color.White * (GlowHelper.Pulse() * WeaponGlow.MaskOpacity);
             drawInfo.DrawDataCache.Add(drawData);
         }
     }

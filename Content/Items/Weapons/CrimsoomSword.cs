@@ -1,29 +1,40 @@
-﻿using BiomeExpansion.Core.Particle;
+using BiomeExpansion.Content.Projectiles;
+using BiomeExpansion.Core.Projectiles;
+using Terraria.DataStructures;
 
 namespace BiomeExpansion.Content.Items.Weapons;
 
 public class CrimsoomSword : ModItem
 {
+    private bool _isNextSwingUpwards;
+
     public override string Texture => TextureHelper.DynamicItemsTextures["CrimsoomSword"];
 
     public override void SetDefaults()
     {
         Item.width = 60;
         Item.height = 62;
-        Item.useStyle = ItemUseStyleID.Swing;
-        Item.useTime = 20;
-        Item.useAnimation = 20;
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.useTime = 34;
+        Item.useAnimation = 34;
         Item.autoReuse = true;
         Item.DamageType = DamageClass.Melee;
-        Item.damage = 31;
-        Item.knockBack = 5;
+        Item.damage = 50;
+        Item.knockBack = 7.5f;
         Item.crit = 6;
-        Item.UseSound = SoundID.Item1;
+        Item.shoot = ModContent.ProjectileType<CrimsoomSwordSwing>();
+        Item.shootSpeed = 1f;
+        // The projectile draws the sword and deals its damage.
+        Item.noUseGraphic = true;
+        Item.noMelee = true;
     }
-    
-    public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
+
+    public override bool MeleePrefix() => true;
+
+    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
     {
-        // ParticleOrchestraHelper.SpawnOnHit(new TrueNightEdgeParticleOrchestraType(), player.whoAmI, target, [new Color(0.6f, 0.1f, 0.1f, 0.5f), Color.Gold], DustID.CrimsonTorch);
-        ParticleOrchestraHelper.SpawnOnHit(new TerraBladeParticleOrchestraType(), player.whoAmI, target, [new Color(0.6f, 0.1f, 0.1f, 0.6f), new Color(0.9f, 0.6f, 0.1f, 0.6f), new Color(1.0f, 0.9f, 0.0f, 0.6f)], DustID.RedTorch);
+        HeavySwordProjectile.Spawn(player, source, Item, velocity, type, damage, knockback, _isNextSwingUpwards);
+        _isNextSwingUpwards = !_isNextSwingUpwards;
+        return false;
     }
 }

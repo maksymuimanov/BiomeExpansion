@@ -13,8 +13,7 @@ public class TileBloomSystem : ModSystem
 {
     private const int ScanPadding = 8;
     private const float TreeHaloSize = 220f;
-    private const float TreeHaloOpacity = 0.14f;
-    private const float TreeSpotOpacity = 0.7f;
+    private const float TreeHaloOpacity = 0.07f;
     private const int TreeTopFrameX = 22;
     private const int TreeTopWidth = 112;
     private const int TreeTopHeight = 94;
@@ -147,6 +146,6 @@ public class TileBloomSystem : ModSystem
             position += new Vector2(Math.Min(wind, 0f) - Math.Abs(wind) * 2f, 18f);
         }
 
-        spriteBatch.Draw(glowMask, position, source, TileGlow.GetMaskColor(i, j) * TreeSpotOpacity, rotation, origin, 1f, SpriteEffects.None, 0f);
+        spriteBatch.Draw(glowMask, position, source, TileGlow.GetMaskColor(i, j), rotation, origin, 1f, SpriteEffects.None, 0f);
     }
 }

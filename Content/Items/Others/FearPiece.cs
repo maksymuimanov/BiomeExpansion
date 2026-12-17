@@ -37,7 +37,7 @@ public class FearPiece : ModItem
 
     public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
     {
-        GlowHelper.DrawBloom(spriteBatch, Item.Center - Main.screenPosition, InfectionPalette.Terror, 110f, 0.5f * GlowHelper.Pulse(whoAmI));
+        GlowHelper.DrawBloom(spriteBatch, Item.Center - Main.screenPosition, InfectionPalette.Terror, 90f, 0.25f * GlowHelper.Pulse(whoAmI));
         return true;
     }
 

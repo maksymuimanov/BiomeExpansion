@@ -48,7 +48,7 @@ public class CorruptionSky : CustomSky
             Rectangle area = new Rectangle(-Main.screenWidth, -Main.screenHeight, Main.screenWidth * 3, Main.screenHeight * 3);
             spriteBatch.Draw(TextureAssets.MagicPixel.Value, area, skyColor.MultiplyRGB(Main.ColorOfTheSkies) * (_intensity * 0.5f));
             // A glow rising from the horizon that slowly breathes and stays visible at night.
-            Color glowColor = GlowHelper.Additive(InfectionPalette.CorruptionCore, _intensity * 0.45f * GlowHelper.Pulse(speed: 0.5f));
+            Color glowColor = GlowHelper.Additive(InfectionPalette.CorruptionCore, _intensity * 0.25f * GlowHelper.Pulse(speed: 0.5f));
             int horizon = Main.screenHeight / 2;
             spriteBatch.Draw(GlowHelper.GradientTexture, new Rectangle(area.X, 0, area.Width, horizon), glowColor);
             spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(area.X, horizon, area.Width, area.Bottom - horizon), glowColor);

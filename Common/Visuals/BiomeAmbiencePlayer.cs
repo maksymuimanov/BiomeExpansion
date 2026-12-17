@@ -8,8 +8,8 @@ namespace BiomeExpansion.Common.Visuals;
 /// </summary>
 public class BiomeAmbiencePlayer : ModPlayer
 {
-    private const int SpawnRarity = 5;
-    private const int BubbleRarity = 3;
+    private const int SpawnRarity = 16;
+    private const int BubbleRarity = 10;
 
     public override void PostUpdate()
     {
@@ -31,7 +31,7 @@ public class BiomeAmbiencePlayer : ModPlayer
         if (WorldGen.SolidTile(tile) || tile.LiquidAmount > 0) return;
         float wind = tilePosition.Y < Main.worldSurface ? Main.windSpeedCurrent * 1.5f : 0f;
         Vector2 velocity = new Vector2(wind + Main.rand.NextFloat(-0.3f, 0.3f), Main.rand.NextFloat(-0.6f, -0.15f));
-        GlowingSpore.SpawnAmbient(position, velocity, color, Main.rand.NextFloat(0.5f, 1.1f));
+        GlowingSpore.SpawnAmbient(position, velocity, color, Main.rand.NextFloat(0.4f, 0.8f));
     }
 
     private static void SpawnBubbles()
@@ -42,7 +42,7 @@ public class BiomeAmbiencePlayer : ModPlayer
         if (!WorldGen.InWorld(tilePosition.X, tilePosition.Y, 5)) return;
         Tile tile = Main.tile[tilePosition.X, tilePosition.Y];
         if (WaterVisuals.IsWater(tile) && !WorldGen.SolidTile(tile))
-            GlowingSpore.SpawnBubble(position, color, Main.rand.NextFloat(0.4f, 0.8f));
+            GlowingSpore.SpawnBubble(position, color, Main.rand.NextFloat(0.3f, 0.6f));
     }
 
     private static Vector2 GetRandomPosition()

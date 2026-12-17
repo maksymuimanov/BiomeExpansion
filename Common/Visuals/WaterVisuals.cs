@@ -9,9 +9,9 @@ namespace BiomeExpansion.Common.Visuals;
 /// </summary>
 public class WaterVisuals : ModSystem
 {
-    private const float SurfaceOpacity = 0.3f;
-    private const float ShaftOpacity = 0.16f;
-    private const float EmittedLight = 0.1f;
+    private const float SurfaceOpacity = 0.2f;
+    private const float ShaftOpacity = 0.1f;
+    private const float EmittedLight = 0.04f;
     private const int ShaftDepth = 8;
     private const int ColumnWidth = 4;
     private const int SegmentHeight = 8;

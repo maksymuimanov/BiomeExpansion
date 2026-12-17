@@ -9,6 +9,7 @@ public static class GlowHelper
     private static readonly Dictionary<string, Asset<Texture2D>> GlowMasks = [];
     private static Asset<Texture2D> _bloomTexture;
     private static Asset<Texture2D> _gradientTexture;
+    private static Asset<Texture2D> _swingTrailTexture;
 
     private static Texture2D BloomTexture =>
         (_bloomTexture ??= ModContent.Request<Texture2D>("BiomeExpansion/Assets/Effects/BloomCircle", AssetRequestMode.ImmediateLoad)).Value;
@@ -18,6 +19,17 @@ public static class GlowHelper
     /// </summary>
     public static Texture2D GradientTexture =>
         (_gradientTexture ??= ModContent.Request<Texture2D>("BiomeExpansion/Assets/Effects/SkyGradient", AssetRequestMode.ImmediateLoad)).Value;
+
+    /// <summary>
+    /// The angle between neighboring <see cref="SwingTrailTexture"/> wedges at which they blend into an even arc.
+    /// </summary>
+    public const float SwingTrailWedgeSpacing = 0.1f;
+
+    /// <summary>
+    /// A thin wedge of light that points to the right, with its center on the left edge.
+    /// </summary>
+    public static Texture2D SwingTrailTexture =>
+        (_swingTrailTexture ??= ModContent.Request<Texture2D>("BiomeExpansion/Assets/Effects/SwingTrail", AssetRequestMode.ImmediateLoad)).Value;
 
     /// <summary>
     /// Finds the "<paramref name="texturePath"/>Glow" texture.
@@ -41,6 +53,7 @@ public static class GlowHelper
         GlowMasks.Clear();
         _bloomTexture = null;
         _gradientTexture = null;
+        _swingTrailTexture = null;
     }
 
     /// <summary>
